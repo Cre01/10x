@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Sweet dreams, my favorite person 💐</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Montserrat:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg1:#fff6f9;
+  --bg2:#fff1f6;
+  --accent1:#ffabc7;
+  --accent2:#ff6fa3;
+  --muted:#6d3b41;
+  --paper: rgba(255,255,255,0.86);
+  --petal1:#ffd9e9;
+  --petal2:#ffeef6;
+  --petal3:#ffd4e6;
+  --heart:#ff4d88;
+}
+
+/* Reset & layout */
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:Montserrat,system-ui,-apple-system,Segoe UI,Roboto,Arial;color:var(--muted)}
+body{
+  display:flex;align-items:center;justify-content:center;
+  background:
+    radial-gradient(900px 500px at 10% 10%, rgba(255,242,246,1) 0%, transparent 35%),
+    linear-gradient(180deg,var(--bg1),var(--bg2));
+  overflow:hidden;padding:24px;
+}
+
+/* Card */
+.card{
+  width:94vw; max-width:980px; border-radius:18px; padding:22px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.96), rgba(255,250,251,0.92));
+  box-shadow: 0 30px 70px rgba(120,50,80,0.09);
+  position:relative; overflow:hidden;
+}
+
+/* Header */
+.header{display:flex;gap:14px;align-items:center}
+.logo{
+  width:68px;height:68px;border-radius:999px;display:flex;align-items:center;justify-content:center;
+  background: radial-gradient(circle at 30% 30%, #fff8d8,#ffd77a);
+  box-shadow: 0 8px 22px rgba(255,140,120,0.06);
+  font-size:28px;
+}
+.title{font-family:'Dancing Script',cursive;font-size:20px;margin:0;color:#6b3a42}
+.subtitle{margin:4px 0 0;font-size:13px;color:#8b575f}
+
+/* layout */
+.main{display:flex;gap:18px;margin-top:18px}
+.visual{flex:1;min-height:460px;border-radius:14px;padding:18px;position:relative;overflow:hidden;
+  background:
+    radial-gradient(500px 220px at 80% 10%, rgba(255,244,250,0.8), transparent 25%),
+    linear-gradient(180deg, rgba(255,250,252,0.5), rgba(255,247,249,0.3));
+}
+.panel{width:420px;min-width:260px;display:flex;flex-direction:column;gap:12px;justify-content:center}
+
+/* moon & stars */
+.moon{position:absolute;right:12%;top:8%;width:110px;height:110px;border-radius:50%;
+  background: radial-gradient(circle at 30% 30%, #fffef8 0%, #fff3c7 28%, rgba(255,234,200,0.5) 55%);
+  box-shadow:0 12px 30px rgba(255,210,160,0.08);filter:blur(.2px);
+}
+.stars{position:absolute;inset:0;pointer-events:none}
+.star{position:absolute;background:white;border-radius:50%;box-shadow:0 0 10px rgba(255,240,250,0.75)}
+
+/* flower clusters (SVG groups) */
+.cluster{position:absolute;bottom:6%;left:6%;width:300px;pointer-events:none;transform-origin:center}
+.cluster.right{left:auto;right:6%;transform:scaleX(-1) translateY(6px)}
+
+/* bloom states: hidden -> bloom via scale/clip-path */
+.flower{
+  transform-origin:center bottom;
+  transition: transform 700ms cubic-bezier(.2,.9,.3,1), opacity 700ms;
+  opacity:0; transform: scale(0.4) translateY(22px);
+}
+.flower.bloom{opacity:1; transform: scale(1) translateY(0)}
+
+/* gentle sway for stems/flowers */
+@keyframes sway {
+  0%{ transform: translateY(0) rotate(-1deg)}
+  50%{ transform: translateY(-4px) rotate(2deg)}
+  100%{ transform: translateY(0) rotate(-1deg)}
+}
+.stem{animation: sway 4200ms ease-in-out infinite}
+
+/* pulse heart */
+.pulse{position:absolute;left:20px;bottom:18px;width:56px;height:56px;border-radius:999px;
+  display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,var(--accent1),var(--accent2));
+  box-shadow:0 12px 30px rgba(255,110,150,0.12);animation:pulse 2000ms infinite}
+@keyframes pulse{0%{transform:scale(.96)}50%{transform:scale(1.08)}100%{transform:scale(.96)}}
+
+/* right panel card */
+.box{background:var(--paper);border-radius:12px;padding:14px;box-shadow:0 10px 24px rgba(140,60,90,0.04)}
+.small{font-size:13px;color:#7b4f57}
+
+/* buttons */
+.row{display:flex;gap:10px;align-items:center;margin-top:10px}
+.btn{padding:10px 14px;border-radius:12px;border:0;cursor:pointer;font-weight:700;background:linear-gradient(90deg,var(--accent1),var(--accent2));color:white}
+.ghost{padding:8px 12px;border-radius:10px;background:transparent;border:1px solid rgba(140,60,80,0.06);cursor:pointer;color:var(--muted)}
+
+/* letter */
+.letter{margin-top:12px;background:linear-gradient(180deg, rgba(255,255,255,0.88), rgba(255,250,251,0.8));padding:14px;border-radius:10px;min-height:180px;opacity:0;transform:translateY(8px) scale(.98);transition:all 420ms cubic-bezier(.2,.9,.3,1)}
+.letter.open{opacity:1;transform:translateY(0) scale(1)}
+.hand{font-family:'Dancing Script',cursive;font-size:18px;color:#6a3a42;line-height:1.55;white-space:pre-wrap}
+
+/* particles (petals) */
+.particles{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+
+/* responsive */
+@media (max-width:880px){
+  .main{flex-direction:column-reverse}
+  .panel{width:100%}
+  .visual{min-height:320px}
+  .cluster{display:none}
+}
+</style>
+</head>
+<body>
+  <div class="card" role="main" aria-label="Sweet dreams card">
+    <div class="header">
+      <div class="logo">☀️</div>
+      <div>
+        <h1 class="title">Sweet dreams, my favorite person 💐</h1>
+        <div class="subtitle">A little night garden of lilies & pink tulips — made for you.</div>
+      </div>
+    </div>
+
+    <div class="main">
+      <!-- Visual scene -->
+      <div class="visual" id="visual">
+        <div class="moon" aria-hidden="true"></div>
+        <div class="stars" id="stars" aria-hidden="true"></div>
+
+        <!-- left cluster (tulips) -->
+        <svg class="cluster" viewBox="0 0 220 220" aria-hidden="true">
+          <!-- stem group (sways) -->
+          <g class="stem" transform="translate(18,22)">
+            <rect x="100" y="66" width="6" height="84" rx="3" fill="#4f8a63" />
+            <!-- tulip petals (flower) -->
+            <g class="flower" id="tulip1" transform="translate(100,46)">
+              <path d="M0 0 C-12 -36, -36 -34, -46 2 C-36 -14,-12 -12,0 0 Z" fill="#ffd9e9"/>
+              <path d="M24 -10 C38 -44, 66 -42, 82 0 C66 -12,38 -10,24 -10 Z" fill="#ffc0dd" transform="translate(-12,0)"/>
+            </g>
+          </g>
+
+          <g class="stem" transform="translate(32,12) scale(0.92)">
+            <rect x="100" y="86" width="6" height="84" rx="3" fill="#4f8a63" />
+            <g class="flower" id="tulip2" transform="translate(100,66)">
+              <path d="M0 0 C-10 -28, -30 -26, -40 6 C-30 -8,-10 -6,0 0 Z" fill="#ffd9e9"/>
+              <path d="M22 -6 C34 -34, 58 -32, 72 4 C58 -8,34 -6,22 -6 Z" fill="#ffc0dd" transform="translate(-12,0)"/>
+            </g>
+          </g>
+        </svg>
+
+        <!-- right cluster (lilies) -->
+        <svg class="cluster right" viewBox="0 0 220 220" aria-hidden="true">
+          <g class="stem" transform="translate(28,18)">
+            <rect x="60" y="76" width="6" height="92" rx="3" fill="#5e9a6b" />
+            <g class="flower" id="lily1" transform="translate(60,56)">
+              <ellipse cx="0" cy="0" rx="18" ry="36" fill="#fff6f8" transform="rotate(-20)"/>
+              <path d="M-8 -4 C-4 -22, 6 -22, 10 -4 C6 -12,-4 -12,-8 -4 Z" fill="#ffd7e9" transform="translate(6,12)"/>
+            </g>
+          </g>
+
+          <g class="stem" transform="translate(16,38) scale(0.9)">
+            <rect x="92" y="72" width="6" height="86" rx="3" fill="#5e9a6b" />
+            <g class="flower" id="lily2" transform="translate(92,52)">
+              <ellipse cx="0" cy="0" rx="16" ry="34" fill="#fff6f8" transform="rotate(-8)"/>
+              <path d="M-6 -2 C-2 -18, 6 -18, 8 -2 C6 -9,-2 -9,-6 -2 Z" fill="#ffeef6" transform="translate(6,10)"/>
+            </g>
+          </g>
+        </svg>
+
+        <div class="particles" id="particles" aria-hidden="true"></div>
+
+        <div class="pulse" aria-hidden="true" title="heart">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="white"><path d="M12 21s-8-5.4-8-10.2S6 2 12 7c6-5 8 2.2 8 3.8S12 21 12 21z"/></svg>
+        </div>
+      </div>
+
+      <!-- Panel -->
+      <div class="panel">
+        <div class="box">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <div style="font-family:'Dancing Script',cursive;font-size:18px;color:#6b3a42">Open your dream</div>
+              <div class="small" style="margin-top:6px">Tap to bloom the garden & read the note.</div>
+            </div>
+            <div class="small">Made with ❤</div>
+          </div>
+
+          <div class="row">
+            <button id="openBtn" class="btn" aria-pressed="false">💌 Open your dream</button>
+            <!-- Save button removed -->
+          </div>
+
+          <div style="margin-top:12px" class="small">Controls</div>
+          <div style="display:flex;gap:8px;align-items:center;margin-top:8px">
+            <button id="playBtn" class="ghost">▶ Play / Pause</button>
+            <label style="display:flex;gap:8px;align-items:center;margin-left:auto" class="small">
+              Vol <input id="vol" type="range" min="0" max="100" value="38" />
+            </label>
+          </div>
+
+          <!-- Song change input -->
+          <div style="margin-top:10px">
+          </div>
+
+          <div class="letter" id="letter" aria-hidden="true">
+            <div class="hand" id="handText"></div>
+            <div style="margin-top:10px" class="small">Tip: Tap the visual to send little hearts 💗</div>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:10px;align-items:center;margin-top:12px">
+          <div style="width:58px;height:58px;border-radius:12px;background:linear-gradient(180deg,var(--accent1),var(--accent2));display:flex;align-items:center;justify-content:center;color:white;font-weight:700">🌷</div>
+          <div class="small">lilies for my roro — This garden is made just for her.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<audio id="songAudio" src="ca.mp3" preload="auto"></audio>
+
+<script>
+/* ---------- stars ---------- */
+(function makeStars(){
+  const stars = document.getElementById('stars');
+  for(let i=0;i<26;i++){
+    const s = document.createElement('div');
+    s.className = 'star';
+    const sz = 1 + Math.random()*3;
+    s.style.width = s.style.height = sz + 'px';
+    s.style.left = (Math.random()*100) + '%';
+    s.style.top = (Math.random()*40) + '%';
+    s.style.opacity = 0.4 + Math.random()*0.7;
+    stars.appendChild(s);
+  }
+})();
+
+/* ---------- petals particles ---------- */
+const particles = document.getElementById('particles');
+const petColors = ['#ffd9e9','#ffeef6','#ffd4e6'];
+
+function createPetal(){
+  const el = document.createElement('div');
+  const size = 14 + Math.random()*28;
+  el.style.position = 'absolute';
+  el.style.left = (Math.random()*100) + '%';
+  el.style.top = '-6%';
+  el.style.width = size + 'px';
+  el.style.height = (size*0.9) + 'px';
+  el.style.opacity = 0.9 - Math.random()*0.5;
+  el.innerHTML = `<svg viewBox="0 0 24 24" width="${size}" height="${size}"><path d="M12 2c-1 2-3 3-3 6-3 0-4 2-4 2s3 2 7 8c4-6 7-8 7-8s-1-2-4-2c0-3-2-4-3-6z" fill="${petColors[Math.floor(Math.random()*petColors.length)]}" /></svg>`;
+  particles.appendChild(el);
+  const dur = 7000 + Math.random()*8000;
+  const drift = (Math.random()*80 - 40);
+  el.animate([
+    { transform: 'translateY(0) rotate(0deg)', opacity: el.style.opacity },
+    { transform: `translateY(520px) translateX(${drift}px) rotate(${(Math.random()*720)}deg)`, opacity: 0.04 }
+  ], { duration: dur, easing: 'ease-in' });
+  setTimeout(()=>el.remove(), dur+60);
+}
+setInterval(()=>{ if(Math.random() < 0.82) createPetal(); }, 680);
+
+/* ---------- hearts on tap ---------- */
+const visual = document.getElementById('visual');
+visual.addEventListener('click', (e)=>{
+  if(e.target.closest('button')) return;
+  const rect = visual.getBoundingClientRect();
+  const x = e.clientX - rect.left;
+  const y = e.clientY - rect.top;
+  createHeart(x,y);
+});
+
+function createHeart(x,y){
+  const el = document.createElement('div');
+  el.style.position='absolute';
+  el.style.left = (x-18) + 'px';
+  el.style.top = (y-18) + 'px';
+  el.innerHTML = `<svg viewBox="0 0 24 24" width="36" height="36"><path d="M12 21s-8-5.4-8-10.2S6 2 12 7c6-5 8 2.2 8 3.8S12 21 12 21z" fill="${getComputedStyle(document.documentElement).getPropertyValue('--heart')||'#ff4d88'}"/></svg>`;
+  visual.appendChild(el);
+  el.animate([
+    { transform: 'translateY(0) scale(1)', opacity:1 },
+    { transform: 'translateY(-90px) scale(1.15)', opacity:0.06 }
+  ], { duration: 1400, easing:'cubic-bezier(.2,.8,.2,1)' });
+  setTimeout(()=> el.remove(), 1500);
+}
+
+/* ---------- bloom animation & typing letter ---------- */
+const openBtn = document.getElementById('openBtn');
+const letter = document.getElementById('letter');
+const handText = document.getElementById('handText');
+
+const bloomIds = ['tulip1','tulip2','lily1','lily2'];
+
+function bloomFlowers(){
+  bloomIds.forEach((id, i) => {
+    const el = document.getElementById(id);
+    if(!el) return;
+    setTimeout(()=> el.classList.add('bloom'), 220 + i*180);
+  });
+}
+
+/* typing poem */
+const lines = [
+  "If I could send you the stars tonight, I would —",
+  "but they’d only be jealous of your light.",
+  "",
+  "So I’ll tuck the moon into a pocket,",
+  "and let tulips and lilies guard your dreams.",
+  "",
+  "May your sleep be soft, your thoughts sweet,",
+  "and if you find me there, don’t be shy.",
+  "",
+  "Good night, my favorite person. I’ll be waiting in your dreams. 🌷💗"
+];
+
+let typing=false;
+function typePoem(){
+  if(typing) return;
+  typing = true;
+  handText.textContent = '';
+  letter.classList.add('open');
+
+  let li=0, ci=0;
+  function step(){
+    if(li >= lines.length){ typing = false; if(window.audioCtx) littleChime(); return; }
+    const line = lines[li];
+    if(ci <= line.length){
+      handText.textContent = lines.slice(0,li).join('\n') + (li?'\n':'') + line.slice(0,ci);
+      ci++;
+      setTimeout(step, 26 + Math.random()*28);
+    } else {
+      li++; ci=0;
+      setTimeout(step, 260);
+    }
+  }
+  step();
+}
+
+/* ---------- WebAudio dreamy pad ---------- */
+let audioCtx, masterGain, osc1, osc2, lfo;
+let playing=false;
+const playBtn = document.getElementById('playBtn');
+const vol = document.getElementById('vol');
+const songAudio = document.getElementById('songAudio');
+
+function initAudio(){
+  if(audioCtx) return;
+  audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  masterGain = audioCtx.createGain(); masterGain.gain.value = 0.38;
+  masterGain.connect(audioCtx.destination);
+
+  const delay = audioCtx.createDelay(); delay.delayTime.value = 0.45;
+  const fb = audioCtx.createGain(); fb.gain.value = 0.18;
+  delay.connect(fb); fb.connect(delay);
+  delay.connect(masterGain);
+
+  osc1 = audioCtx.createOscillator(); osc1.type='sine';
+  osc2 = audioCtx.createOscillator(); osc2.type='sine';
+  const g = audioCtx.createGain(); g.gain.value = 0.0001;
+
+  osc1.frequency.value = 220;
+  osc2.frequency.value = 277.18;
+  osc1.connect(g); osc2.connect(g);
+  g.connect(delay);
+
+  lfo = audioCtx.createOscillator(); lfo.frequency.value = 0.06;
+  const lfoGain = audioCtx.createGain(); lfoGain.gain.value = 6;
+  lfo.connect(lfoGain);
+  lfoGain.connect(osc1.frequency); lfoGain.connect(osc2.frequency);
+
+  osc1.start(); osc2.start(); lfo.start();
+
+  // fade in
+  g.gain.setTargetAtTime(0.35, audioCtx.currentTime, 1.6);
+  playing = true;
+  playBtn.textContent = '⏸ Pause';
+}
+
+function startAudio(){
+  if(!audioCtx) initAudio();
+  else if(audioCtx.state === 'suspended') audioCtx.resume();
+  playBtn.textContent = '⏸ Pause';
+  playing = true;
+}
+
+function stopAudio(){
+  if(audioCtx && audioCtx.state === 'running'){ audioCtx.suspend(); playBtn.textContent = '▶ Play'; playing=false; }
+}
+
+playBtn.addEventListener('click', ()=>{
+  if(!audioCtx || audioCtx.state === 'suspended') startAudio();
+  else stopAudio();
+});
+
+vol.addEventListener('input', ()=>{ if(masterGain) masterGain.gain.value = Math.pow(vol.value/100,1.7) * 0.6; });
+
+/* little chime */
+function littleChime(){
+  try{
+    const now = audioCtx.currentTime;
+    const o = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    o.type='sine'; o.frequency.setValueAtTime(880, now);
+    o.frequency.exponentialRampToValueAtTime(1320, now+0.18);
+    g.gain.setValueAtTime(0.0001, now); g.gain.exponentialRampToValueAtTime(0.14, now+0.03);
+    o.connect(g); g.connect(masterGain);
+    o.start(now); o.stop(now+0.7);
+  }catch(e){}
+}
+
+/* ---------- open action ---------- */
+openBtn.addEventListener('click', ()=>{
+  openBtn.setAttribute('aria-pressed','true');
+  bloomFlowers();
+  typePoem();
+  startAudio();
+});
+
+/* ---------- change song ---------- */
+document.getElementById('songInput').addEventListener('change', function(e){
+  const file = e.target.files[0];
+  if(!file) return;
+  const url = URL.createObjectURL(file);
+  songAudio.src = url;
+  songAudio.load();
+  if(playing) songAudio.play();
+});
+
+/* ---------- hearts when clicking body ---------- */
+document.body.addEventListener('click', (e)=>{
+  if(e.target.closest('button')) return;
+  const rect = visual.getBoundingClientRect();
+  if(e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) return;
+  createHeart(e.clientX - rect.left, e.clientY - rect.top);
+});
+</script>
+</body>
+</html>
